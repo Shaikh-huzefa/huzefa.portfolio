@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shaikh Huzefa - Portfolio</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ff7eb3, #ff758c, #ffb199, #ff9a9e);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: #333;
+      perspective: 1200px;
+    }
+    header {
+      text-align: center;
+      padding: 50px;
+      color: white;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+      animation: fadeInDown 2s ease;
+    }
+    header h1 {
+      font-size: 3em;
+      margin: 0;
+    }
+    nav {
+      text-align: center;
+      margin-top: 20px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+    nav a:hover {
+      color: #ffe082;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 40px auto;
+    }
+    .card {
+      background: white;
+      border-radius: 15px;
+      width: 280px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transform: rotateY(10deg);
+      transition: transform 0.6s ease, box-shadow 0.6s ease;
+      animation: floatCard 6s ease-in-out infinite;
+    }
+    .card:hover {
+      transform: rotateY(0deg) scale(1.1);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+    .card h3 {
+      color: #ff758c;
+      margin-bottom: 10px;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+    }
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+      animation: floatImage 5s ease-in-out infinite;
+      cursor: pointer;
+      transition: transform 0.5s ease;
+    }
+    .profile-pic:hover {
+      transform: rotateY(20deg) scale(1.1);
+    }
+    footer {
+      text-align: center;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      padding: 20px;
+      margin-top: 40px;
+      font-size: 0.9em;
+      animation: fadeInUp 2s ease;
+    }
+
+    /* Animations */
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: rotateY(10deg) translateY(0); }
+      50% { transform: rotateY(-10deg) translateY(-10px); }
+    }
+    @keyframes floatImage {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="your-photo.jpg" alt="Shaikh Huzefa" class="profile-pic">
+    <h1>Shaikh Huzefa</h1>
+    <p>Web Developer | Tech Explorer | Creative Thinker</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="card" id="about">
+      <h3>About Me</h3>
+      <p>

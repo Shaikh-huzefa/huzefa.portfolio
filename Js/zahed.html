@@ -1,0 +1,426 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Developer Portfolio</title>
+  <style>
+    /* Reset & Fonts */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: #0a0a12;
+      color: #f0f0f8;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fixed 3D WebGL Canvas Background */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 5%;
+      backdrop-filter: blur(12px);
+      background: rgba(10, 10, 18, 0.6);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #a855f7, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #a1a1aa;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #818cf8;
+    }
+
+    /* Layout Sections */
+    section {
+      min-height: 100vh;
+      padding: 6rem 8% 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #a855f7, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: #a1a1aa;
+      margin-bottom: 2rem;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      color: #fff;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 15px 35px rgba(168, 85, 247, 0.6);
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #6366f1, #a855f7);
+      margin: 0.5rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* 3D Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      perspective: 1000px; /* Enables 3D space depth */
+    }
+
+    /* 3D Perspective Tilt Card */
+    .card-3d {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      backdrop-filter: blur(16px);
+      transform-style: preserve-3d;
+      transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card-3d:hover {
+      box-shadow: 0 20px 40px rgba(99, 102, 241, 0.25), 0 0 20px rgba(168, 85, 247, 0.2);
+    }
+
+    .card-content {
+      transform: translateZ(40px); /* Pushes text forward in 3D space */
+    }
+
+    .card-tag {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      color: #818cf8;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card-3d h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: #fff;
+    }
+
+    .card-3d p {
+      color: #a1a1aa;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Skills Badges */
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      justify-content: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .skill-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.8rem 1.6rem;
+      border-radius: 12px;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s, border-color 0.3s, color 0.3s;
+    }
+
+    .skill-chip:hover {
+      transform: translateY(-5px) scale(1.05);
+      border-color: #a855f7;
+      color: #a855f7;
+    }
+
+    /* Contact Card */
+    .contact-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 3.5rem 2rem;
+      border-radius: 24px;
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto;
+      backdrop-filter: blur(16px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- WebGL 3D Canvas -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- Navigation -->
+<nav>
+  <div class="logo">Alex.3D</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero Section -->
+<section id="about">
+  <div class="hero">
+    <h1>Creative Web Developer & <span>3D Designer</span></h1>
+    <p>I build interactive, immersive digital experiences using modern web standards, WebGL, and custom 3D animations.
+    </p>
+    <a href="#projects" class="btn">View My Work</a>
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects">
+  <h2 class="section-title">Featured Projects</h2>
+  <div class="projects-grid">
+
+    <div class="card-3d">
+      <div class="card-content">
+        <span class="card-tag">Three.js / WebGL</span>
+        <h3>3D Product Visualizer</h3>
+        <p>A high-performance real-time WebGL engine built for interactive e-commerce previewing with dynamic lighting.
+        </p>
+      </div>
+    </div>
+
+    <div class="card-3d">
+      <div class="card-content">
+        <span class="card-tag">Full-Stack Design</span>
+        <h3>Cyberpunk Dashboard</h3>
+        <p>Futuristic data telemetry platform utilizing real-time web sockets and glassmorphic UI components.</p>
+      </div>
+    </div>
+
+    <div class="card-3d">
+      <div class="card-content">
+        <span class="card-tag">WebXR / Spatial</span>
+        <h3>AR Room Configurator</h3>
+        <p>An augmented reality web tool that places scaled 3D CAD assets inside a physical camera view.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Tech Stack Section -->
+<section id="skills">
+  <h2 class="section-title">Tech Stack</h2>
+  <div class="skills-container">
+    <div class="skill-chip">JavaScript (ES6+)</div>
+    <div class="skill-chip">Three.js / WebGL</div>
+    <div class="skill-chip">HTML5 / CSS3</div>
+    <div class="skill-chip">React / Next.js</div>
+    <div class="skill-chip">GLSL Shaders</div>
+    <div class="skill-chip">Blender 3D</div>
+    <div class="skill-chip">Tailwind CSS</div>
+    <div class="skill-chip">Git / CI/CD</div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+  <div class="contact-card">
+    <h2 style="margin-bottom: 1rem;">Let's Build Something Great</h2>
+    <p style="color: #a1a1aa; margin-bottom: 2rem;">Have a project in mind or want to collaborate? Feel free to connect!
+    </p>
+    <a href="mailto:alex@example.com" class="btn">Get In Touch</a>
+  </div>
+</section>
+
+<!-- Three.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+  /* ============================================================
+     1. THREE.JS INTERACTIVE BACKGROUND CANVAS
+     ============================================================ */
+  const canvas = document.getElementById('bg-canvas');
+  const scene = new THREE.Scene();
+
+  // Camera Setup
+  const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.z = 30;
+
+  // WebGL Renderer
+  const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  // 3D Object 1: Floating Wireframe Torus Knot
+  const geometry = new THREE.TorusKnotGeometry(10, 3, 100, 16);
+  const material = new THREE.MeshStandardMaterial({
+    color: 0x6366f1,
+    wireframe: true,
+    roughness: 0.3,
+    metalness: 0.8
+  });
+  const torusKnot = new THREE.Mesh(geometry, material);
+  scene.add(torusKnot);
+
+  // 3D Object 2: Ambient Particle Field
+  const particlesCount = 600;
+  const posArray = new Float32Array(particlesCount * 3);
+  for (let i = 0; i < particlesCount * 3; i++) {
+    posArray[i] = (Math.random() - 0.5) * 100;
+  }
+  const particlesGeo = new THREE.BufferGeometry();
+  particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+  const particlesMat = new THREE.PointsMaterial({
+    size: 0.15,
+    color: 0xa855f7,
+    transparent: true,
+    opacity: 0.7
+  });
+  const particlesMesh = new THREE.Points(particlesGeo, particlesMat);
+  scene.add(particlesMesh);
+
+  // Scene Lighting
+  const pointLight = new THREE.PointLight(0xa855f7, 2);
+  pointLight.position.set(20, 20, 20);
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+  scene.add(pointLight, ambientLight);
+
+  // Mouse Interaction Tracking
+  let mouseX = 0, mouseY = 0;
+  window.addEventListener('mousemove', (e) => {
+    mouseX = (e.clientX / window.innerWidth) - 0.5;
+    mouseY = (e.clientY / window.innerHeight) - 0.5;
+  });
+
+  // Render & Animation Loop
+  const clock = new THREE.Clock();
+  function animate() {
+    const elapsedTime = clock.getElapsedTime();
+
+    // Continuous mesh rotation
+    torusKnot.rotation.x = elapsedTime * 0.25;
+    torusKnot.rotation.y = elapsedTime * 0.2;
+    particlesMesh.rotation.y = -elapsedTime * 0.05;
+
+    // Smooth camera/object follow on cursor motion
+    torusKnot.position.x += (mouseX * 6 - torusKnot.position.x) * 0.05;
+    torusKnot.position.y += (-mouseY * 6 - torusKnot.position.y) * 0.05;
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // Responsive Canvas Resize
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  /* ============================================================
+     2. CSS 3D PERSPECTIVE TILT EFFECT
+     ============================================================ */
+  const cards = document.querySelectorAll('.card-3d');
+
+  cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+
+      const rotateX = (-y / rect.height) * 25; // Max tilt X (deg)
+      const rotateY = (x / rect.width) * 25;  // Max tilt Y (deg)
+
+      card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = `rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+    });
+  });
+</script>
+</body>
+
+</html>
